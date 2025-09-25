@@ -10,12 +10,18 @@ import { createVuetify } from 'vuetify'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import '@mdi/font/css/materialdesignicons.css'// Ensure you are using
+import *as labsComponents from 'vuetify/labs/components'
+
+
 const vuetify = createVuetify({
-  components,
+  components:{
+    ...components,
+    ...labsComponents,
+},
   directives,
   icons:{
-    defaultsSet:'mdi',//This is already the
-  }
+    defaultsSet:'mdi',//This is already the default value
+  },
 })
 
 const app = createApp(App)
