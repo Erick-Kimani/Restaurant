@@ -1,18 +1,17 @@
-="cen"<script setup> 
-const menuItem= {
-    name:'iced coffee',
-    image:"/images/menu/fahmi-fakhrudin-nzyzAUsbV0M-unsplash.jpg",
-    price:'KSH 400',
-    description:'Mixture of black coffee and vanilla ice cream',
-    category:'Beverage'
-}
+<script setup> 
+import { useMenuStore } from '../stores/menu'
+const menuStore=useMenuStore()
+const menuItem=menuStore.selectedMenuItem
+
+
 </script>
 
 <template>
- <v-container fluid class="d-flex fill-height" align="center">
+ <v-container fluid class="d-flex fill-height">
   <v-row>
     <v-col md="6">
        <v-card class="pa-6 rounded-Ig" justify="center">
+       <v-img :src="menuItem.image" height="450" width="450" cover></v-img>
        </v-card>
     </v-col>
     <v-col md="6">
@@ -20,11 +19,38 @@ const menuItem= {
         <v-card-title>{{ menuItem.name }}</v-card-title>
         <v-card-subtitle>{{ menuItem.price }}</v-card-subtitle>
         <v-card-text>{{ menuItem.description }}</v-card-text>
-        <v-card-text>Quantity:<v-text-field></v-text-field></v-card-text>
+        <v-card-text>{{ menuItem.longDescription }}</v-card-text>
+        <v-card-text>Quantity:<v-text-field></v-text-field>
+        </v-card-text>
+        <v-row>
+          <v-col md="2">Quantity</v-col>
+          <v-col md="4">
+            <v-number-input
+              control-variant="split"
+              density="compact"
+              :min="1"
+              :max="10">
+            </v-number-input>
+          </v-col>
+        </v-row>
         <v-card-actions>
-          <v-btn color="teal-darken-3" >Order</v-btn>
+            <v-btn color="teal-darken-3" variant="elevated" >Order</v-btn>
         </v-card-actions>
       </v-card>
+        <v-card class="pa-6 mt-3 rounded-lg" justify="center">
+        <v-row>
+          <v-card class="pa-6 mt-3 rounded-lg" justify="center"></v-card>
+        </v-row>
+        <v-card-title>Reviews</v-card-title>
+        </v-card>
+        <v-rating
+  hover
+  :length="5"
+  :size="42"
+  :model-value="3"
+  active-color="teal-darken-3">
+</v-rating>
+      
     </v-col> 
   </v-row>
  </v-container>
