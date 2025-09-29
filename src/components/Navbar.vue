@@ -1,5 +1,5 @@
 <script setup> 
-const isLoggedIn=JSON.parse(localStorage.getItem( "signUpData"));
+const isLoggedIn=JSON.parse(localStorage.getItem( "IsLoggedIn"));
 </script>
 
 <template>
@@ -16,11 +16,9 @@ const isLoggedIn=JSON.parse(localStorage.getItem( "signUpData"));
     <v-btn to="/orders" v-if="isLoggedIn">Orders</v-btn>
     <v-btn to="/login" v-else>login</v-btn>
 
-    <v-avatar to="/userprofile" v-if="isLoggedIn">
+    <v-avatar to="/userprofile" v-if="isLoggedIn" class="ml-3">
       <span class="text-h5 text-white">E</span>
     </v-avatar>
-
     <v-btn to="/login" v-else>Login</v-btn>
-    
     </v-app-bar>
 </template>

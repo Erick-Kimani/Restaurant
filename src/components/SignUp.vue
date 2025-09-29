@@ -27,7 +27,7 @@ function signup(){
     localStorage.setItem("signupData", JSON.stringify(signupData));
  //To Do:send data to backend
  }catch(err){
-    console.error('Reservation process failed',err)
+    console.error('Sign up process failed',err)
  }
 
 
@@ -46,8 +46,8 @@ function signup(){
           :rules="[
             (v) => !!v || 'Wmail is require',
             (v) => /.+@.+\..+/.test(v) || 'Email must be valid'
-          ]">
-         required
+          ]"
+         required>
           </v-text-field>
           <v-text-field v-model="phone" label="Phone Number" type="number"></v-text-field>
           <v-text-field v-model= "deliveryaddress" label="Delivery address"></v-text-field>
@@ -77,7 +77,7 @@ function signup(){
             <router-link to="/login">Back to Login</router-link>
           </v-card-text>
           <v-card-actions>
-            <v-btn color="white" variant="elevated" @click="signup()">Sign Up</v-btn>
+            <v-btn color="red" variant="elevated" @click="signup()">Sign Up</v-btn>
           </v-card-actions>
         </v-card>
       </v-col>

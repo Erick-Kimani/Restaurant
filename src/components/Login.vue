@@ -1,14 +1,15 @@
-
 <script setup> 
 import {ref} from 'vue'
+import { useRouter } from "vue-router";
+
 
 const showPassword=ref(false)
 
 
 //models
-
 const email=ref(null)
 const password=ref(null)
+
 
 function login(){
     try {
@@ -17,7 +18,7 @@ function login(){
         //check user details
         if(email.value = user.email && password.value == user.password){
             localStorage.setItem( "isLoggedIn", true );
-            localStorage.settlement 
+           
             router.push('/')
 
         }else{
@@ -31,17 +32,6 @@ function login(){
 
 }
 
-   try {
-    //save data on browser
-    localStorage.setItem("user", JSON.stringify(logData));
- //To Do:send data to backend
- }catch(err){
-    console.error('Reservation process failed',err)
- }
-
-
-
-
 </script>
 
 <template>
@@ -52,10 +42,10 @@ function login(){
           <v-card-title>Login</v-card-title>
           <v-text-field v-model="email" label="Email Address"
           :rules="[
-            (v) => !!v || 'Wmail is require',
-            (v) => /.+@.+\..+/.test(v) || 'Email must be valid'
-          ]">
-         required
+            (v) => !!v || 'Email is required',
+            (v) => /.+@.+\..+/.test(v) || 'Email must be valid',
+          ]"
+         required>
           </v-text-field>
           <v-text-field v-model="password" label="password"
           :append-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
@@ -65,16 +55,14 @@ function login(){
                             (v) => !!v || 'Password is required',
                             (v) => v.length >= 8 || 'Password must be at least 8 characters',
                         ]"
-                        required
           ></v-text-field>
           <v-card-text>
             Don't have an account?
-            <router-link to="/login"></router-link>
+            <router-link to="/Signup">signup</router-link>
 
-            <router-link to="/login">Back to Login</router-link>
           </v-card-text>
           <v-card-actions>
-            <v-btn color="white" variant="elevated" @click="login()">login</v-btn>
+            <v-btn color="red" variant="elevated" @click="login()">login</v-btn>
           </v-card-actions>
         </v-card>
       </v-col>
