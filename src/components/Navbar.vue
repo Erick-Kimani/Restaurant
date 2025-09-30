@@ -12,13 +12,16 @@ const isLoggedIn=JSON.parse(localStorage.getItem( "IsLoggedIn"));
     <v-btn to="/menu">Menu</v-btn>
     <v-btn to="/contactus">ContactUs</v-btn>
     <v-btn to="/reservation">Reservation</v-btn>
-    <v-btn to="/myprofle">myprofile</v-btn>
-    <v-btn to="/orders" v-if="isLoggedIn">Orders</v-btn>
-    <v-btn to="/login" v-else>login</v-btn>
+    <v-btn to="/myprofle">Signup</v-btn>
+    <v-btn to="/orders" v-if="isLoggedIn"> My Orders</v-btn>
+    
 
-    <v-avatar to="/userprofile" v-if="isLoggedIn" class="ml-3">
+    <v-avatar to="/userprofile" v-if="isLoggedIn">
       <span class="text-h5 text-white">E</span>
     </v-avatar>
-    <v-btn to="/login" v-else>Login</v-btn>
+
+
+    <v-avatar to="/login" v-else>Login</v-avatar>
+
     </v-app-bar>
 </template>
