@@ -2,7 +2,7 @@
 import {ref} from 'vue'
 import { useRouter } from "vue-router";
 
-
+const router=useRouter()
 const showPassword=ref(false)
 
 
@@ -14,9 +14,9 @@ const password=ref(null)
 function login(){
     try {
         //get user data
-        let user = JSON.parse(localStorage.getItem( "signUpData"));
+        let user = JSON.parse(localStorage.getItem( "signupData"));
         //check user details
-        if(email.value = user.email && password.value == user.password){
+        if(email.value == user.email && password.value == user.password){
             localStorage.setItem( "isLoggedIn", true );
            
             router.push('/')
